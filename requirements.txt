@@ -1,9 +1,8 @@
-
-pandas
-numpy
-matplotlib
-scikit-learn
-jupyter
-ipykernel
+pandas==3.0.5
+numpy==2.2.0
+matplotlib==3.10.0
+scikit-learn==1.9.1
+ipykernel==6.29.5
 zxcvbn==4.5.0
-tqdm
+tqdm==4.70.1
+scipy==1.15.0

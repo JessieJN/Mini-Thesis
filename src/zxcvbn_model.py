@@ -1,17 +1,15 @@
-import pandas as pd
 from zxcvbn import zxcvbn
 
 
-def evaluate_zxcvbn(passwords):
-    results = []
+def evaluate_zxcvbn(password):
+    """Evaluate password strength using the zxcvbn model."""
 
-    for password in passwords:
-        result = zxcvbn(password)
+    # Evaluate the password
+    result = zxcvbn(password)
 
-        results.append({
-            "guesses": result["guesses"],
-            "log10_guesses": result["guesses_log10"],
-            "score": result["score"]
-        })
-
-    return pd.DataFrame(results)
+    # Return the relevant password strength metrics
+    return {
+        "zxcvbn_guesses": result["guesses"],
+        "zxcvbn_log10_guesses": result["guesses_log10"],
+        "zxcvbn_score": result["score"]
+    }
